@@ -1,0 +1,278 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Dummy Data</title>
+  </head>
+
+  <body class="w-screen h-screen flex flex-col justify-between">
+    <!-- Navbar -->
+    <nav class="bg-blue-400 p-5 flex justify-between items-center">
+      <h1 id="nav-title" class="text-2xl text-white font-bold">Post Content</h1>
+
+      <div class="flex gap-6 font-semibold">
+        <a id="navDummy" href="index.html" class="transition-all duration-300">
+          Dummy Data
+        </a>
+        <a id="navFetch" href="fetch.html" class="transition-all duration-300">
+          Fetch API
+        </a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main
+      class="w-screen h-screen overflow-auto flex flex-col justify-start items-center gap-10 p-4 md:px-[10%] xl:py-10 xl:px-[20%]"
+    >
+      <!-- Form -->
+      <form
+        id="postForm"
+        class="bg-blue-400 px-4 py-4 rounded flex flex-col justify-center items-center w-full gap-4"
+      >
+        <h2 id="formTitle" class="text-white text-xl font-bold">Tambah Post</h2>
+
+        <!-- simpan id saat edit -->
+        <input type="hidden" id="postId" />
+
+        <div class="text-white w-full flex flex-col">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            placeholder="title"
+            name="title"
+            id="title"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent"
+            required
+          />
+        </div>
+
+        <div class="text-white w-full flex flex-col">
+          <label for="description">Description</label>
+          <textarea
+            type="text"
+            placeholder="description"
+            name="description"
+            id="description"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent resize-none"
+            required
+          ></textarea>
+        </div>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="bg-white py-2 px-8 rounded text-blue-400 cursor-pointer font-bold"
+        >
+          Save
+        </button>
+      </form>
+
+      <!-- List Post -->
+      <section id="containerPost" class="w-full flex flex-col gap-4">
+        <!-- Data dari Dummy akan tampil di sini -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-400 p-2 flex justify-center">
+      <p class="text-sm text-white">v.x.x.x © Copyright 2026 VO</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js">
+      // const navTitle = (document.getElementById("nav-title").innerText = "Content GIS - Dummy Data");
+      // const menuTitle = document.getElementById("navDummy").classList.add("text-white");
+
+      // Logika Ganti Warna pada Menu Navbar untuk Menjadi Dinamis
+      // 1. Membaca path
+      // 2. Jika pathnya sama maka akan berwarna gelap
+      // 3. Jika pathnya berbeda maka akan berwarna putih
+
+      // let currenPage = window.location.pathname;
+
+      // if (currenPage === "/HandsOn/index.html") {
+      //   document.getElementById("nav-title").innerText = "Content GIS - Dummy Data";
+      //   document.getElementById("navDummy").classList.add("text-blue-800");
+      //   document.getElementById("navFetch").classList.add("text-white");
+      // } else if (currenPage === "/HandsOn/fetch.html") {
+      //   document.getElementById("nav-title").innerText = "Content GIS - API Data";
+      //   document.getElementById("navDummy").classList.add("text-white");
+      //   document.getElementById("navFetch").classList.add("text-blue-800");
+      // } 
+
+      // console.log(currenPage);
+    </script>
+    <script>
+      // 1. Buat data dummy
+      const dataPost = [
+        {
+          id: 1,
+          title: "Data Banjir",
+          description: "Data Banjir merupakan kumpulan informasi spasial dan non-spasial yang mencatat kejadian banjir pada suatu wilayah dalam periode tertentu. Data ini biasanya mencakup lokasi terdampak, tingkat keparahan, luas genangan, jumlah korban terdampak, serta waktu kejadian."
+        }, 
+        {
+          id: 2,
+          title: "Data Longsor",
+          description: "Data Banjir merupakan kumpulan informasi spasial dan non-spasial yang mencatat kejadian banjir pada suatu wilayah dalam periode tertentu. Data ini biasanya mencakup lokasi terdampak, tingkat keparahan, luas genangan, jumlah korban terdampak, serta waktu kejadian."
+        },
+        {
+          id: 3,
+          title: "Data Bencana",
+          description: "Data Banjir merupakan kumpulan informasi spasial dan non-spasial yang mencatat kejadian banjir pada suatu wilayah dalam periode tertentu. Data ini biasanya mencakup lokasi terdampak, tingkat keparahan, luas genangan, jumlah korban terdampak, serta waktu kejadian."
+        }, // Dan seterusnya ditambahkan ke sini
+      ];
+
+      // console.log("jumlah data = ", dataPost.length); // Untuk mengetahui jumlah data nya
+      // dataPost.length adalah jumlah data yang dimasukkan
+
+      // 2. Mencari ID menggunakan DOM
+      // let containerPost = document.getElementById("containerPost");
+      // containerPost.innerHTML = "";
+
+      //  // 3. Looping data dummy
+      //  // i < 10 ini maksimal data yang bisa masuk, 
+      //  // agar dinamis angka 10 nya diganti sama jumlah data yang masuk atau dataPost.length
+      //  for(let i = 0; i < dataPost.length; i++) {
+      //   const title = dataPost[i].title;
+      //   const description = dataPost[i].description;
+      //   console.log("title =", title);
+      //   console.log("description =", description);
+      //   // 4. Render HTML
+      //   containerPost.innerHTML += `<article class="bg-white border-2 rounded border-blue-500 p-4">
+      //     <h1 class="font-bold text-xl text-blue-500">${title}</h1> 
+      //     <p class="text-sm text-blue-800">${description}</p>
+
+      //     <div class="flex gap-2 mt-3">
+      //       <button class="bg-yellow-400 px-4 py-1 rounded text-white text-sm">
+      //         Edit
+      //       </button>
+
+      //       <button class="bg-red-500 px-4 py-1 rounded text-white text-sm">
+      //         Delete
+      //       </button>
+      //     </div>
+      //   </article>`;
+      //  } // 5. Masukkan value dari data dummy ke HTML menggunakan tanda ${value}. dan jangan lupa setelah containerPost.innerHTML ditambahkan tanda += agar dinamis mengikuti penambahan data dummy 
+
+      let isEdit = false; // penanda mode edit
+      let selectedId = null; // menyimpan id yang diedit
+      // 6. Dynamic render post card
+       // Menampilkan alert
+       let tombol =  document.getElementById("submitBtn");
+       tombol.addEventListener("click", function() {
+        alert("Data Berhasil Ditambah!"); // notifikasi saat klik tombol
+       });
+
+       // 7. Membuat data formulir
+       let formContent = document.getElementById("postForm")
+
+       formContent.addEventListener("submit", function(e) {
+        e.preventDefault(); // Membuat form tidak mereload
+        // console.log("Masuk");
+
+        const title = document.getElementById("title").value; // ambil input title
+        const description = document.getElementById("description").value; // ambil input description
+
+        if (isEdit) {
+          // Edit data
+          dataPost.forEach(item => {
+            if (item.id === selectedId) {
+              item.title = title; // update title
+              item.description = description; // update description
+            }
+          });
+
+          isEdit = false; // reset mode edit
+          selectedId = null;
+        } else {
+          // tambah data
+          const body = {
+            // id = Date.now(),
+            title, // otomatis isi title
+            description: description // isi description
+          };
+          dataPost.push(body); // Menambah data array 
+        }
+
+        renderCard(); // Untuk merender HTML jika saat pertama kali dibuka
+        formContent.reset(); // kosongkan form
+
+        // console.log("title =", title);
+        // console.log("description =", description);
+
+        // Menambahkan "body" ke dalam "dataPost"
+        // const body = {
+        //   id: dataPost.length + 1, // manual key = id | value = banyak data + 1
+        //   title, // otomatis key = nama variabel
+        //   description: description, // manual key = description | value = diambil dari input HTML
+        // };
+
+        // dataPost.push(body); // Menambah data array 
+        // // console.log("dataPost =", dataPost);
+
+        // renderCard (); // Untuk merender HTML jika menambah data
+        // formContent.reset(); // Untuk mereset input form 
+       });
+
+       // Function untuk membuat card
+       function renderCard () {
+        let containerPost = document.getElementById("containerPost");
+        containerPost.innerHTML = "";
+        
+        for(let i = 0; i < dataPost.length; i++) {
+          const id = dataPost[i].id;
+          const title = dataPost[i].title;
+          const description = dataPost[i].description;
+          
+          containerPost.innerHTML += `<article class="bg-white border-2 rounded border-blue-500 p-4">
+          <h1 class="font-bold text-xl text-blue-500">${title}</h1> 
+          <p class="text-sm text-blue-800">${description}</p>
+
+          <div class="flex gap-2 mt-3">
+            <button onclick="editPost(${id})" class="bg-yellow-400 px-4 py-1 rounded text-white text-sm">
+              Edit
+            </button>
+
+            <button onclick="deletePost(${id})" class="bg-red-500 px-4 py-1 rounded text-white text-sm">
+              Delete
+            </button>
+          </div>
+        </article>`;
+       }
+      }
+
+      // Edit
+      function editPost(id) {
+        const data = dataPost.find(item => item.id === id); // cari data berdasarkan id
+        
+        document.getElementById("title").value = data.title;
+        document.getElementById("description").value = data.description; // tampilkan ke input
+        
+        isEdit = true; // aktifkan mode edit
+        selectedId = id; // simpan id yang diedit
+      }
+
+      // Delete
+      function deletePost(id) {
+        const newData = dataPost.filter(item => item.id !== id); // ambil selain id yg dipilih
+
+        dataPost.length = 0;
+        dataPost.push(...newData); // isi dengan data baru
+
+        renderCard(); // tampilkan ulang
+      }
+
+      // submit
+      document.getElementById("postForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+      })
+
+      renderCard (); // Untuk merender HTML jika saat pertama kali dibuka
+    </script>
+  </body>
+</html>

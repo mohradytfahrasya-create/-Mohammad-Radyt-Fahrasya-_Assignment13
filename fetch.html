@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Fetch API</title>
+  </head>
+
+  <body class="w-screen h-screen flex flex-col justify-between">
+    <!-- Navbar -->
+    <nav class="bg-green-400 p-5 flex justify-between items-center">
+      <h1 id="nav-title" class="text-2xl text-white font-bold">Post Content</h1>
+
+      <div class="flex gap-6 font-semibold">
+        <a id="navDummy" href="index.html" class="transition-all duration-300">
+          Dummy Data
+        </a>
+        <a id="navFetch" href="fetch.html" class="transition-all duration-300">
+          Fetch API
+        </a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main
+      class="w-screen h-screen overflow-auto flex flex-col justify-start items-center gap-10 p-4 md:px-[10%] xl:py-10 xl:px-[20%]"
+    >
+      <!-- Form -->
+      <form
+        id="postForm"
+        class="bg-green-400 px-4 py-4 rounded flex flex-col justify-center items-center w-full gap-4"
+      >
+        <h2 id="formTitle" class="text-white text-xl font-bold">Tambah Post</h2>
+
+        <!-- simpan id saat edit -->
+        <input type="hidden" id="postId" />
+
+        <div class="text-white w-full flex flex-col">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            placeholder="title"
+            name="title"
+            id="title"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent"
+            required
+          />
+        </div>
+
+        <div class="text-white w-full flex flex-col">
+          <label for="body">Description</label>
+          <textarea
+            type="text"
+            placeholder="description"
+            name="body"
+            id="body"
+            class="px-2 py-1 border border-white rounded text-white bg-transparent"
+            required
+          ></textarea>
+        </div>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="bg-white py-2 px-8 rounded text-green-400 cursor-pointer font-bold"
+        >
+          Save
+        </button>
+      </form>
+
+      <!-- List Post -->
+      <section id="postList" class="w-full flex flex-col gap-4">
+        <!-- Data dari API akan tampil di sini -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-400 p-2 flex justify-center">
+      <p class="text-sm text-white">v.x.x.x © Copyright 2026 VO</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js">
+      // const title = (document.getElementById("nav-title").innerText = "Content GIS - API Data");
+      // const menuTitle = (document.getElementById("navFetch").style.color = "white");
+
+      // Logika Ganti Warna pada Menu Navbar untuk Menjadi Dinamis
+      // 1. Membaca path
+      // 2. Jika pathnya sama maka akan berwarna gelap
+      // 3. Jika pathnya berbeda maka akan berwarna putih
+
+      // let currenPage = window.location.pathname;
+
+      //  if (currenPage === "/HandsOn/index.html") {
+      //   document.getElementById("nav-title").innerText = "Content GIS - Dummy Data";
+      //   document.getElementById("navDummy").classList.add("text-white");
+      //   document.getElementById("navFetch").classList.add("text-green-800");
+      // } else if (currenPage === "/HandsOn/fetch.html") {
+      //   document.getElementById("nav-title").innerText = "Content GIS - API Data";
+      //   document.getElementById("navDummy").classList.add("text-white");
+      //   document.getElementById("navFetch").classList.add("text-green-800");
+      // } 
+
+      // console.log(currenPage);
+    </script>
+
+    <script>
+      // Synchronous (Sync)
+      // fetch("https://jsonplaceholder.typicode.com/posts")
+      // .then((resp) => console.log("then 1=", resp))
+      // .then((data) => console.log("then 2=", data.body))
+      // .catch((err) => console.log("error =", err));
+
+      // Alur proses menampilkan data API
+
+      // 1. Membuat array kosong
+      let dataPost = [];
+
+      // Asynchronous (Async)
+      async function getPost() {
+        try {
+          // 2. Mengambil data API menggunakan fetch
+          const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+          let data = await response.json();
+
+          console.log("data API =", data);
+
+           // 3. Memasukkan data API ke dalam array
+          data = data.slice(0, 5); // Mengambil data nya dari urutan 0 - 5 saja 
+          dataPost = data;
+
+          // return data;
+          renderCard(); 
+        } catch (error) { // Untuk ngecek error nya bagian mana
+          // alert("Tidak Bisa Mengambil Data dari API JSON");
+          console.log("error =", error); // Untuk ngecek error nya bagian mana
+        }
+      }
+
+      // 4. Menampilkannya ke HTML menggunakan DOM
+      function renderCard () {
+        console.log("Test")
+        let postList = document.getElementById("postList");
+        postList.innerHTML = "";
+      
+      // Looping menggunakan FOR LOOP
+        for(let i = 0; i < dataPost.length; i++) {
+          const id = dataPost[i].id;
+          const title = dataPost[i].title;
+          const body = dataPost[i].body;
+          
+          postList.innerHTML += `<article class="bg-white border-2 rounded border-blue-500 p-4">
+          <p class="text-sm text-blue-800 bg-green-500 rounded-full text-white text-center">${id}</p>
+            <h1 class="font-bold text-xl text-green-500">${title}</h1> 
+          <p class="text-sm text-green-800">${body}</p>
+
+          <div class="flex gap-2 mt-3">
+            <button class="bg-yellow-400 px-4 py-1 rounded text-white text-sm">
+              Edit
+            </button>
+
+            <button class="bg-red-500 px-4 py-1 rounded text-white text-sm">
+              Delete
+            </button>
+          </div>
+        </article>`;
+       }
+      }
+
+      getPost(); //Untuk merender HTML saat pertama kali dibuka
+
+      // Membuat Data
+      let formContent = document.getElementById("postForm")
+
+       formContent.addEventListener("submit", function(e) {
+        e.preventDefault(); // Membuat form tidak merefresh
+        // console.log("Masuk");
+
+        const title = document.getElementById("title").value;
+        const description = document.getElementById("body").value;
+
+        // Menambahkan "body" ke dalam "dataPost"
+        const body = {
+          id: dataPost.length + 1, // manual key = id | value = banyak data + 1
+          title, // otomatis key = nama variabel
+          body: description, // manual key = description | value = diambil dari input HTML
+        };
+
+        postContent(body); // Menambah data API 
+        // console.log("dataPost =", dataPost);
+
+        renderCard (); // Untuk merender HTML jika menambah data
+        formContent.reset(); // Untuk mereset input form 
+       });
+
+      async function postContent(body) {
+        try {
+          const response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts", {
+              method: "POST",
+              body: body,
+            }
+          );
+          let data = await response.json();
+          alert("Post berhasil ditambahkan (simulasi API)");
+
+        } catch (error) { // Untuk ngecek error nya bagian mana
+          alert("Terjadi di server!");
+          console.log("error =", error); // Untuk ngecek error nya bagian mana
+        }
+      }
+    </script>
+  </body>
+</html>
